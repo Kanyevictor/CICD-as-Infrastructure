@@ -1,0 +1,9 @@
+services:
+  weather:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      WEATHER_API_KEY: ${WEATHER_API_KEY}
+
+    restart: unless-stopped
