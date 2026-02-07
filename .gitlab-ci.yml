@@ -33,3 +33,4 @@ deploy:
       echo "docker pull kanyevictor/app && docker run --name app -d -p80:5000 kanyevictor/app" | ssh ubuntu@weather-app.duckdns.org /bin/bash 
   tags:
     - st1-runner
+
