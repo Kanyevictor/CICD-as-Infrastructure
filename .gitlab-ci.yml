@@ -1,22 +1,22 @@
 stages:
-  # - test
+  - test
   - build-and-push
   - deploy
 
-# test:
-#   stage: test
-#   script:
-#     - |
-#       python3 -m venv venv \
-#       && source venv/bin/activate \
-#       && pip install -r requirements.txt \
-#       && pytest
-#   tags:
-#     - st1-runner
+test:
+   stage: test
+   script:
+     - |
+       python3 -m venv venv \
+       && source venv/bin/activate \
+       && pip install -r requirements.txt \
+       && pytest
+   tags:
+     - st1-runner
 
 build-and-push:
   stage: build-and-push
-  # needs: ["test"]
+  needs: ["test"]
   script:
     - |
       docker build -t kanyevictor/app . \
