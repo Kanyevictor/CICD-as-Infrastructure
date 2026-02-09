@@ -1,0 +1,5 @@
+- name: Deploy Weather App
+  hosts: server
+  become: true
+  roles:
+    - app
