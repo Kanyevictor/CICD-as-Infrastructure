@@ -22,8 +22,8 @@ test:
    tags:
      - st1-runner
 
-build:
-  stage: build
+build-and-push:
+  stage: build-and-push
   needs: ["test"]
   script:
     - |
@@ -36,7 +36,7 @@ build:
 
 deploy:
   stage: deploy
-  needs: ["build"]
+  needs: ["build-and-push"]
   script:
   - apt update && apt install -y ansible
   - ansible-playbook -i ansible/inventory/hosts.ini ansible/playbook.yml
@@ -44,4 +44,4 @@ deploy:
     - st1-runner
   dependencies: []
 
-  
+
