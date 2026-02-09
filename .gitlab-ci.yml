@@ -38,8 +38,7 @@ deploy:
   stage: deploy
   needs: ["build-and-push"]
   script:
-  - apt update && apt install -y ansible
-  - ansible-playbook -i ansible/inventory/hosts.ini ansible/playbook.yml
+    - ansible-playbook -i ansible/inventory/hosts.ini ansible/playbook.yml
   tags:
     - st1-runner
   dependencies: []
